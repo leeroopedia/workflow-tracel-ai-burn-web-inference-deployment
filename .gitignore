@@ -1,0 +1,22 @@
+# Build artifacts
+/target/
+/web/pkg/
+*.wasm
+
+# Rust
+**/*.rs.bk
+Cargo.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc

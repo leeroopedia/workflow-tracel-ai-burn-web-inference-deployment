@@ -1,0 +1,44 @@
+# Build Configuration for Burn Web Inference
+#
+# This file documents the build parameters. Actual configuration
+# is done via command-line arguments and Cargo feature flags.
+
+[build]
+# WASM target triple
+target = "wasm32-unknown-unknown"
+
+# wasm-pack output target (web = ES module)
+wasm_pack_target = "web"
+
+# Optimization level (3 = maximum)
+opt_level = 3
+
+# Link-Time Optimization (reduces binary size)
+lto = true
+
+# Single codegen unit (slower compile, smaller/faster output)
+codegen_units = 1
+
+[backends]
+# Available backends (select one at build time)
+
+[backends.ndarray]
+description = "CPU-only backend using ndarray. Works in all browsers."
+feature_flag = "ndarray"
+default = true
+
+[backends.wgpu]
+description = "GPU-accelerated backend via WebGPU. Requires browser support."
+feature_flag = "wgpu"
+default = false
+
+[model]
+# Model architecture parameters (informational; defined in code)
+input_shape = [1, 28, 28]
+num_classes = 10
+total_parameters = 260810
+
+[model.normalization]
+# MNIST normalization constants applied during inference
+mean = 0.1307
+std = 0.3081
